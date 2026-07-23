@@ -21,19 +21,19 @@ public sealed class RegisterDataSourceHandler
         RegisterDataSourceCommand command,
         CancellationToken cancellationToken = default)
     {
-        var connector = _connectorFactory.Create(command.Provider);
+        var connector = _connectorFactory.Create(command.Type);
         if (!await connector.CanConnectAsync(cancellationToken).ConfigureAwait(false))
         {
-            throw new InvalidOperationException($"Unable to connect to {command.Provider}.");
+            throw new InvalidOperationException($"Unable to connect to {command.Type}.");
         }
 
         var dataSource = new DataSource(
             Guid.NewGuid(),
             command.Name,
-            command.Provider,
+            command.Type,
             command.AuthenticationType,
-            command.ConnectionString,
-            command.Description);
+            connectionString: command.ConnectionString,
+            description: command.Description);
 
         await _dataSourceRepository.AddAsync(dataSource, cancellationToken).ConfigureAwait(false);
         return dataSource.Id;

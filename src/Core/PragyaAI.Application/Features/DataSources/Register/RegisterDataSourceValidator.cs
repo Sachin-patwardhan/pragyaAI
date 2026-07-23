@@ -13,9 +13,9 @@ public sealed class RegisterDataSourceValidator
             errors.Add("Name is required.");
         }
 
-        if (command.Provider == DataSourceProvider.Unknown)
+        if (command.Type == DataSourceType.Unknown)
         {
-            errors.Add("Provider is required.");
+            errors.Add("Data source type is required.");
         }
 
         if (command.AuthenticationType == AuthenticationType.Unknown)

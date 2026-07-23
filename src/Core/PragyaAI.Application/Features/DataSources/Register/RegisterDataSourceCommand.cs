@@ -4,7 +4,7 @@ namespace PragyaAI.Application.Features.DataSources.Register;
 
 public sealed record RegisterDataSourceCommand(
     string Name,
-    DataSourceProvider Provider,
+    DataSourceType Type,
     AuthenticationType AuthenticationType,
     string? ConnectionString = null,
     string? Description = null);

@@ -7,6 +7,7 @@ public sealed class DataSource
         string name,
         DataSourceType type,
         AuthenticationType authenticationType,
+        bool isEnabled = true,
         string? connectionString = null,
         string? description = null)
     {
@@ -34,19 +35,9 @@ public sealed class DataSource
         Name = name.Trim();
         Type = type;
         AuthenticationType = authenticationType;
+        IsEnabled = isEnabled;
         ConnectionString = NormalizeOptionalValue(connectionString);
         Description = NormalizeOptionalValue(description);
-    }
-
-    public DataSource(
-        Guid id,
-        string name,
-        DataSourceProvider provider,
-        AuthenticationType authenticationType,
-        string? connectionString = null,
-        string? description = null)
-        : this(id, name, (DataSourceType)provider, authenticationType, connectionString, description)
-    {
     }
 
     public Guid Id { get; }
@@ -55,13 +46,23 @@ public sealed class DataSource
 
     public DataSourceType Type { get; }
 
-    public DataSourceProvider Provider => (DataSourceProvider)Type;
-
     public AuthenticationType AuthenticationType { get; }
+
+    public bool IsEnabled { get; private set; }
 
     public string? ConnectionString { get; }
 
     public string? Description { get; }
+
+    public void Activate()
+    {
+        IsEnabled = true;
+    }
+
+    public void Deactivate()
+    {
+        IsEnabled = false;
+    }
 
     private static string? NormalizeOptionalValue(string? value)
     {

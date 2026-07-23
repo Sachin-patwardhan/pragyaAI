@@ -28,7 +28,7 @@ public partial class PragyaDbContextModelSnapshot : ModelSnapshot
                 .IsRequired()
                 .HasMaxLength(200);
 
-            b.Property(x => x.Provider)
+            b.Property(x => x.Type)
                 .IsRequired();
 
             b.Property(x => x.AuthenticationType)

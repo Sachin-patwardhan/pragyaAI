@@ -4,7 +4,7 @@ namespace PragyaAI.Application.Contracts.Integration;
 
 public interface IDataSourceConnector
 {
-    DataSourceProvider Provider { get; }
+    DataSourceType Type { get; }
 
     Task<bool> CanConnectAsync(CancellationToken cancellationToken = default);
 }

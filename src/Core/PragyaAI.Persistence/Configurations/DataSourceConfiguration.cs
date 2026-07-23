@@ -19,7 +19,7 @@ public sealed class DataSourceConfiguration : IEntityTypeConfiguration<DataSourc
             .IsRequired()
             .HasMaxLength(200);
 
-        builder.Property(x => x.Provider)
+        builder.Property(x => x.Type)
             .IsRequired();
 
         builder.Property(x => x.AuthenticationType)
