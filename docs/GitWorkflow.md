@@ -1,49 +1,60 @@
-# Git Workflow
+# PragyaAI-V2 Git Workflow
 
-## Main Branch
+This document defines the approved Git workflow for PragyaAI-V2.
 
-Production-ready code only.
+## Purpose
 
-## Feature Branch
+The workflow keeps the repository stable, traceable, and suitable for enterprise development.
 
-One feature per branch.
+## Branch Strategy
 
-Example
+- `main` is the integration branch for approved changes.
+- Work should be performed on feature branches.
+- Each branch should represent one logical unit of work.
 
-feature/data-source-management
+## Branch Naming
 
-feature/connector-framework
+Use a consistent prefix-based naming convention.
 
-feature/metadata-discovery
+Examples:
 
-## Workflow
+- `feature/001-data-source-management`
+- `feature/002-connector-framework`
+- `docs/feature-specs`
+- `fix/persistence-migration`
 
-Create Branch
+## Commit Standards
 
-↓
+Use [Conventional Commits](https://www.conventionalcommits.org/).
 
-Implement
+Examples:
 
-↓
+- `feat(domain): add data source entity`
+- `feat(application): add data source contracts`
+- `docs: add connector framework specification`
+- `fix(persistence): align migration snapshot`
 
-Build
+## Recommended Workflow
 
-↓
+1. Read the relevant project documentation.
+2. Confirm the milestone or task scope.
+3. Implement only the approved change.
+4. Verify the solution builds successfully.
+5. Review the change for architecture and terminology compliance.
+6. Commit with a Conventional Commit message.
+7. Push the branch for review.
 
-Review
+## Review Expectations
 
-↓
+- No unrelated changes.
+- No architectural drift.
+- No unnecessary dependencies.
+- No secret material in Git.
+- No incomplete placeholder work.
 
-Commit
+## Cross References
 
-↓
+- [Project Context](../.ai/project-context.md)
+- [Coding Standards](../.ai/coding-standards.md)
+- [Definition of Done](DefinitionOfDone.md)
 
-Push
-
-↓
-
-Merge
-
-↓
-
-Delete Branch
