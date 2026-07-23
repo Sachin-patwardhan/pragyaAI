@@ -5,7 +5,7 @@ public sealed class DataSource
     public DataSource(
         Guid id,
         string name,
-        DataSourceProvider provider,
+        DataSourceType type,
         AuthenticationType authenticationType,
         string? connectionString = null,
         string? description = null)
@@ -20,9 +20,9 @@ public sealed class DataSource
             throw new ArgumentException("Data source name is required.", nameof(name));
         }
 
-        if (provider == DataSourceProvider.Unknown)
+        if (type == DataSourceType.Unknown)
         {
-            throw new ArgumentOutOfRangeException(nameof(provider), "A valid data source provider is required.");
+            throw new ArgumentOutOfRangeException(nameof(type), "A valid data source type is required.");
         }
 
         if (authenticationType == AuthenticationType.Unknown)
@@ -32,17 +32,30 @@ public sealed class DataSource
 
         Id = id;
         Name = name.Trim();
-        Provider = provider;
+        Type = type;
         AuthenticationType = authenticationType;
         ConnectionString = NormalizeOptionalValue(connectionString);
         Description = NormalizeOptionalValue(description);
+    }
+
+    public DataSource(
+        Guid id,
+        string name,
+        DataSourceProvider provider,
+        AuthenticationType authenticationType,
+        string? connectionString = null,
+        string? description = null)
+        : this(id, name, (DataSourceType)provider, authenticationType, connectionString, description)
+    {
     }
 
     public Guid Id { get; }
 
     public string Name { get; }
 
-    public DataSourceProvider Provider { get; }
+    public DataSourceType Type { get; }
+
+    public DataSourceProvider Provider => (DataSourceProvider)Type;
 
     public AuthenticationType AuthenticationType { get; }
 
@@ -54,4 +67,5 @@ public sealed class DataSource
     {
         return string.IsNullOrWhiteSpace(value) ? null : value.Trim();
     }
+
 }
