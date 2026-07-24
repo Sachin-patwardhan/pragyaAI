@@ -6,5 +6,5 @@ public sealed record RegisterDataSourceCommand(
     string Name,
     DataSourceType Type,
     AuthenticationType AuthenticationType,
-    string? ConnectionString = null,
+    RegisterDataSourceConnectionSettings ConnectionSettings,
     string? Description = null);
