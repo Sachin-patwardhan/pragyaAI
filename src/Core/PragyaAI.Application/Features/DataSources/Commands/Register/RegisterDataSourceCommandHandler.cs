@@ -2,7 +2,7 @@ using PragyaAI.Application.Contracts.Integration;
 using PragyaAI.Application.Contracts.Persistence;
 using PragyaAI.Domain.DataSources;
 
-namespace PragyaAI.Application.Features.DataSources.Register;
+namespace PragyaAI.Application.Features.DataSources.Commands.Register;
 
 public sealed class RegisterDataSourceCommandHandler
 {

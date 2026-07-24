@@ -1,5 +1,5 @@
 using PragyaAI.Web.Components;
-
+using PragyaAI.Persistence.DependencyInjection;
 namespace PragyaAI.Web;
 
 public class Program
@@ -11,6 +11,8 @@ public class Program
         // Add services to the container.
         builder.Services.AddRazorComponents()
             .AddInteractiveServerComponents();
+
+        builder.Services.AddPersistence(builder.Configuration);
 
         var app = builder.Build();
 

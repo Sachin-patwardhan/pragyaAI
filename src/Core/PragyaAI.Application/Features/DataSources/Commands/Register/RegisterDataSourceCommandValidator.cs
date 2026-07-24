@@ -1,7 +1,7 @@
 using PragyaAI.Application.Contracts.Persistence;
 using PragyaAI.Domain.DataSources;
 
-namespace PragyaAI.Application.Features.DataSources.Register;
+namespace PragyaAI.Application.Features.DataSources.Commands.Register;
 
 public sealed class RegisterDataSourceCommandValidator
 {
@@ -52,9 +52,17 @@ public sealed class RegisterDataSourceCommandValidator
         }
 
         var name = command.Name.Trim();
-        if (errors.Count == 0 && await _dataSourceRepository.ExistsByNameAsync(name, cancellationToken).ConfigureAwait(false))
+
+        if (errors.Count == 0)
         {
-            errors.Add("Data Source Name must be unique.");
+            var existing = await _dataSourceRepository
+                .GetByNameAsync(name, cancellationToken)
+                .ConfigureAwait(false);
+
+            if (existing is not null)
+            {
+                errors.Add("Data Source Name must be unique.");
+            }
         }
 
         return errors;

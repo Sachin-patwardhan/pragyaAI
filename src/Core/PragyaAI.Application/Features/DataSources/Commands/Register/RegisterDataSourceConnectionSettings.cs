@@ -1,4 +1,4 @@
-namespace PragyaAI.Application.Features.DataSources.Register;
+namespace PragyaAI.Application.Features.DataSources.Commands.Register;
 
 public sealed record RegisterDataSourceConnectionSettings(
     string Server,

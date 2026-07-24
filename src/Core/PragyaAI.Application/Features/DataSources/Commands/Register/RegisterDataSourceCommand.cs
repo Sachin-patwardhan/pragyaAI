@@ -1,6 +1,6 @@
 using PragyaAI.Domain.DataSources;
 
-namespace PragyaAI.Application.Features.DataSources.Register;
+namespace PragyaAI.Application.Features.DataSources.Commands.Register;
 
 public sealed record RegisterDataSourceCommand(
     string Name,
