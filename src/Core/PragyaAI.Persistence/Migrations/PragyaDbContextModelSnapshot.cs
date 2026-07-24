@@ -21,6 +21,9 @@ public partial class PragyaDbContextModelSnapshot : ModelSnapshot
 
             b.HasKey(x => x.Id);
 
+            b.HasIndex(x => x.Name)
+                .IsUnique();
+
             b.Property(x => x.Id)
                 .ValueGeneratedNever();
 
@@ -33,6 +36,10 @@ public partial class PragyaDbContextModelSnapshot : ModelSnapshot
 
             b.Property(x => x.AuthenticationType)
                 .IsRequired();
+
+            b.Property(x => x.IsEnabled)
+                .IsRequired()
+                .HasDefaultValue(true);
 
             b.Property(x => x.ConnectionString)
                 .HasMaxLength(4000);
