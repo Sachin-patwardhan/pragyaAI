@@ -1,4 +1,5 @@
 using PragyaAI.Application.Contracts.Integration;
+using PragyaAI.Application.Contracts.Integration.Models;
 using PragyaAI.Application.Contracts.Persistence;
 using PragyaAI.Domain.DataSources;
 
@@ -29,10 +30,17 @@ public sealed class RegisterDataSourceCommandHandler
         {
             throw new ArgumentException(string.Join(" ", validationErrors), nameof(command));
         }
+        var connectorSettings =
+    new ConnectionSettings(
+        command.ConnectionSettings.Server,
+        command.ConnectionSettings.Database);
 
         var connector = _connectorFactory.Create(command.Type);
-        await connector.ValidateConnectionSettingsAsync(cancellationToken).ConfigureAwait(false);
 
+        await connector.ValidateConnectionSettingsAsync(
+                connectorSettings,
+                cancellationToken)
+            .ConfigureAwait(false);
         var dataSource = new DataSource(
             Guid.NewGuid(),
             command.Name,

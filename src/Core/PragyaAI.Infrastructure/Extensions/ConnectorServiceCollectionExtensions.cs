@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using PragyaAI.Application.Contracts.Integration;
 using PragyaAI.Infrastructure.Connectors;
+using PragyaAI.Infrastructure.Connectors.SqlServer;
 
 namespace PragyaAI.Infrastructure.Extensions;
 
