@@ -5,6 +5,13 @@
     <ProjectReference Include="..\..\Core\PragyaAI.Persistence\PragyaAI.Persistence.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Components\DataSources\" />
+    <Folder Include="Components\Dashboard\" />
+    <Folder Include="Components\Common\" />
+    <Folder Include="Components\Shared\" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
