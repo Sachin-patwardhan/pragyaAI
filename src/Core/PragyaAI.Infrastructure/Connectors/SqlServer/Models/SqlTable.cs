@@ -32,16 +32,15 @@ public sealed class SqlTable
     /// <summary>
     /// Columns belonging to this table.
     /// </summary>
-    public IList<SqlColumn> Columns { get; }
+    public List<SqlColumn> Columns { get; } = [];
 
     /// <summary>
     /// Foreign keys defined on this table.
     /// </summary>
-    public IList<SqlForeignKey> ForeignKeys { get; }
+    public List<SqlForeignKey> ForeignKeys { get; } = [];
 
     /// <summary>
     /// Primary key column names.
     /// </summary>
-    public IList<string> PrimaryKeys { get; } =
-        new List<string>();
+    public List<string> PrimaryKeys { get; } = [];
 }

@@ -7,9 +7,12 @@ public sealed class SqlDatabaseMetadata
 {
     public List<SqlSchema> Schemas { get; } = [];
 
-    public IList<SqlTable> Tables { get; } = new List<SqlTable>();
+    public List<SqlTable> Tables { get; } = [];
 
-    public IList<SqlColumn> Columns { get; } = new List<SqlColumn>();
+    public List<SqlColumn> Columns { get; } = [];
 
-    public IList<SqlForeignKey> ForeignKeys { get; } = new List<SqlForeignKey>();
+    public List<SqlForeignKey> ForeignKeys { get; } = [];
+
+    public List<SqlProcedure> Procedures { get; } = [];
+
 }

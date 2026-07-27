@@ -6,18 +6,25 @@
 public sealed class SqlColumn
 {
     public SqlColumn(
-        string name,
-        string dataType,
-        bool isNullable,
-        bool isPrimaryKey = false,
-        bool isIdentity = false,
-        int? maxLength = null,
-        byte? precision = null,
-        byte? scale = null,
-        object? defaultValue = null)
+    string schema,
+    string table,
+    string name,
+    string dataType,
+    bool isNullable,
+    bool isPrimaryKey = false,
+    bool isIdentity = false,
+    int? maxLength = null,
+    byte? precision = null,
+    byte? scale = null,
+    object? defaultValue = null)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(schema);
+        ArgumentException.ThrowIfNullOrWhiteSpace(table);
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
         ArgumentException.ThrowIfNullOrWhiteSpace(dataType);
+
+        Schema = schema;
+        Table = table;
 
         Name = name;
         DataType = dataType;
@@ -29,6 +36,9 @@ public sealed class SqlColumn
         Scale = scale;
         DefaultValue = defaultValue;
     }
+    public string Schema { get; }
+
+    public string Table { get; }
 
     /// <summary>
     /// Column name.
@@ -49,7 +59,14 @@ public sealed class SqlColumn
     /// <summary>
     /// Indicates whether this column is part of the primary key.
     /// </summary>
-    public bool IsPrimaryKey { get; }
+    public bool IsPrimaryKey { get; private set; }
+    /// <summary>
+    /// Marks the column as part of the table's primary key.
+    /// </summary>
+    public void MarkAsPrimaryKey()
+    {
+        IsPrimaryKey = true;
+    }
 
     /// <summary>
     /// Indicates whether this is an IDENTITY column.
