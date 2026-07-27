@@ -2,7 +2,7 @@ using PragyaAI.Application.Contracts.Integration;
 using PragyaAI.Application.Contracts.Integration.Models;
 using PragyaAI.Domain.DataSources;
 
-namespace PragyaAI.Infrastructure.Connectors.SqlServer;
+namespace PragyaAI.Infrastructure.Connectors.SqlServer.Connectors;
 
 public sealed class SqlServerDataSourceConnector : IDataSourceConnector
 {

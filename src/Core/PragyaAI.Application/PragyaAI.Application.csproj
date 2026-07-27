@@ -3,6 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="..\PragyaAI.SharedKernel\PragyaAI.SharedKernel.csproj" />
     <ProjectReference Include="..\PragyaAI.Domain\PragyaAI.Domain.csproj" />
+	  <EmbeddedResource Include="Connectors\SqlServer\Queries\*.sql" />
   </ItemGroup>
 
   <PropertyGroup>
