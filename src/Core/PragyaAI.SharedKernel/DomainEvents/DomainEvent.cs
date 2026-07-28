@@ -1,10 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace PragyaAI.SharedKernel.DomainEvents;
 
-namespace PragyaAI.SharedKernel.DomainEvents
+/// <summary>
+/// Base class for all domain events.
+/// </summary>
+public abstract class DomainEvent : IDomainEvent
 {
-    internal class DomainEvent
+    protected DomainEvent()
     {
+        Id = Guid.NewGuid();
+        OccurredOnUtc = DateTime.UtcNow;
     }
+
+    public Guid Id { get; }
+
+    public DateTime OccurredOnUtc { get; }
 }

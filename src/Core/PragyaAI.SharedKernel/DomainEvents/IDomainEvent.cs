@@ -1,10 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace PragyaAI.SharedKernel.DomainEvents;
 
-namespace PragyaAI.SharedKernel.DomainEvents
+/// <summary>
+/// Represents a domain event.
+/// </summary>
+public interface IDomainEvent
 {
-    internal class IDomainEvent
-    {
-    }
+    Guid Id { get; }
+
+    DateTime OccurredOnUtc { get; }
 }
