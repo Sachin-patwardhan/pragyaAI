@@ -1,6 +1,6 @@
 namespace PragyaAI.Domain.DataSources;
 
-public enum DataSourceProvider
+public enum DataSourceType
 {
     Unknown = 0,
     SqlServer = 1,

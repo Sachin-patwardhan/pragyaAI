@@ -1,10 +1,10 @@
 using PragyaAI.Domain.DataSources;
 
-namespace PragyaAI.Application.Features.DataSources.Register;
+namespace PragyaAI.Application.Features.DataSources.Commands.Register;
 
 public sealed record RegisterDataSourceCommand(
     string Name,
-    DataSourceProvider Provider,
+    DataSourceType Type,
     AuthenticationType AuthenticationType,
-    string? ConnectionString = null,
+    RegisterDataSourceConnectionSettings ConnectionSettings,
     string? Description = null);

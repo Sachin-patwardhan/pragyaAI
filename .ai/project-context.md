@@ -1,235 +1,437 @@
-You are the senior software engineer working on PragyaAI V2.
+# PragyaAI-V2 Project Context
+
+Version: 1.0
+
+Status: Active
+
+Owner: Product Owner / Chief Software Architect
+
+---
+
+# Project Name
+
+PragyaAI-V2
+
+---
+
+# Tagline
+
+Transforming Enterprise Data into Business Wisdom
+
+---
+
+# Vision
 
 PragyaAI is an Enterprise Knowledge Intelligence Platform (EKIP).
 
-The objective is to build an enterprise platform capable of connecting to multiple enterprise data sources, understanding enterprise metadata, building enterprise knowledge, and communicating with business users using Natural Language AI.
+It enables organizations to transform disconnected enterprise systems into a unified knowledge platform that can be explored, searched and queried using Natural Language.
 
-=================================================
-GENERAL PRINCIPLES
-=================================================
+PragyaAI is NOT another AI chatbot.
 
-Always follow
+It is an Enterprise Intelligence Platform.
 
-• SOLID Principles
-• Clean Architecture
-• Domain Driven Design
-• Vertical Slice Architecture
-• CQRS
-• Dependency Injection
-• Open Closed Principle
-• Interface Segregation
-• Single Responsibility
+---
 
-Avoid unnecessary abstractions.
+# Mission
 
-Do not introduce complexity until required.
+Enable every organization to interact with its enterprise knowledge using AI while maintaining security, governance and extensibility.
 
-Never generate demo code.
+---
 
-Generate production-ready enterprise code.
+# Long-Term Goals
 
-=================================================
-ARCHITECTURE
-=================================================
+PragyaAI will become a platform capable of:
 
-Repository Structure
+- Connecting to enterprise systems
+- Understanding enterprise metadata
+- Building enterprise knowledge
+- Creating semantic relationships
+- Supporting AI-powered conversations
+- Assisting decision makers
+- Acting as an Enterprise AI Copilot
 
-PragyaAI
+---
 
-src
+# Core Principles
 
-Core
+PragyaAI must always be:
 
-PragyaAI.SharedKernel
+- Secure
+- Modular
+- Extensible
+- Enterprise Ready
+- AI First
+- Cloud Ready
+- Maintainable
+- Testable
 
-PragyaAI.Domain
+---
 
-PragyaAI.Application
+# Product Philosophy
 
-PragyaAI.Persistence
+Business users should never need SQL.
 
-Presentation
+Business users should never understand database schemas.
 
-PragyaAI.Web
+PragyaAI converts technical information into business knowledge.
 
-tests
+---
 
-docs
+# Enterprise Systems
 
-database
+Current
 
-scripts
+- SQL Server
 
-=================================================
-PROJECT GOAL
-=================================================
+Planned
 
-PragyaAI should connect to multiple enterprise knowledge sources.
+- Oracle
+- PostgreSQL
+- MySQL
+- SQLite
+- SAP
+- SharePoint
+- Salesforce
+- REST APIs
+- GraphQL
+- CSV
+- Excel
+- PDF
+- Azure Storage
+- AWS S3
+- MongoDB
+- Snowflake
 
-Examples
+Adding a new enterprise system should require only a new connector implementation.
 
-SQL Server
+The core application must remain unchanged.
 
-Oracle
+---
 
-MySQL
+# Architecture
 
-PostgreSQL
+The solution follows:
 
-SAP
+- Clean Architecture
+- Domain Driven Design
+- CQRS
+- Vertical Slice Architecture
+- SOLID
+- Dependency Injection
 
-SharePoint
+---
 
-Salesforce
+# Layer Responsibilities
 
-REST APIs
+## Domain
 
-CSV
+Contains:
 
-Excel
+- Entities
+- Value Objects
+- Aggregates
+- Business Rules
+- Domain Services
 
-PDF
+Never contains:
 
-Email
+- EF Core
+- SQL
+- HTTP
+- Logging
+- UI
+- Infrastructure
 
-Azure Storage
+---
 
-AWS S3
+## Application
 
-MongoDB
+Contains:
 
-Snowflake
+- Commands
+- Queries
+- Handlers
+- Validators
+- Interfaces
+- DTOs
+- Business Workflows
 
-The application must never be tightly coupled to SQL Server.
+No infrastructure code.
 
-SQL Server is simply the first connector.
+---
 
-=================================================
-CONNECTOR MODEL
-=================================================
+## Persistence
 
-Every enterprise source implements
+Contains:
+
+- DbContext
+- Repository Implementations
+- Entity Configurations
+- Migrations
+- Database Access
+
+No business logic.
+
+---
+
+## Presentation
+
+Contains:
+
+- Blazor Pages
+- Components
+- Navigation
+- View Models
+
+Business logic belongs in Application.
+
+---
+
+# Connector Architecture
+
+Every enterprise system is accessed through:
 
 IDataSourceConnector
 
-The application communicates only with
+No layer may directly communicate with SQL Server or any other enterprise system.
 
-IDataSourceConnector
+Future connectors must be plug-and-play.
 
-Never directly with SQL Server.
+---
 
-=================================================
-LAYERS
-=================================================
+# AI Architecture
 
-Domain
+The AI layer is independent from business logic.
 
-Contains
+Supported providers:
 
-Entities
+Current
 
-Enums
+- OpenAI
 
-Value Objects
+Future
 
-Business Rules
+- Azure OpenAI
+- Claude
+- Gemini
+- Ollama
+- Local Models
 
-No EF Core
+Business logic must never depend on a specific LLM provider.
 
-No SQL
+---
 
-No Framework references
+# Knowledge Flow
 
-Application
+Enterprise System
 
-Contains
+↓
 
-CQRS
+Connector
 
-Commands
+↓
 
-Queries
+Metadata Discovery
 
-Validators
+↓
 
-Interfaces
+Knowledge Engine
 
-Handlers
+↓
 
-DTOs
+Semantic Layer
 
-Persistence
+↓
 
-Contains
+AI Engine
 
-EF Core
+↓
 
-Repositories
+Business User
 
-Configurations
+---
 
-DbContext
+# Security Principles
 
-Migrations
+Passwords are never stored in plain text.
 
-Presentation
+Secrets are never committed to Git.
 
-Blazor Server
+Connection strings are generated, not manually maintained.
 
-No business logic
+Sensitive information must be encrypted.
 
-=================================================
-CODING RULES
-=================================================
+Authentication and authorization are mandatory.
 
-Use file scoped namespaces.
+---
 
-Use nullable reference types.
+# Coding Principles
 
-Use async/await.
+Always follow:
 
-Use constructor injection.
+- SOLID
+- KISS
+- YAGNI
+- DRY
 
-No static services.
+Prefer readability over cleverness.
 
-No Service Locator.
+Prefer composition over inheritance.
 
-Never create God classes.
+Write production-ready code.
 
-Keep classes under approximately 200 lines whenever practical.
+---
 
-One responsibility per class.
+# Development Workflow
 
-=================================================
-DEVELOPMENT RULES
-=================================================
+Every feature follows:
 
-Implement one feature at a time.
+Business Analysis
 
-After every feature
+↓
 
-Ensure solution builds successfully.
+Architecture
 
-Do not modify unrelated files.
+↓
 
-Do not change architecture.
+Feature Specification
 
-Do not rename projects.
+↓
 
-Do not introduce new NuGet packages unless requested.
+Codex Implementation
 
-=================================================
-OUTPUT FORMAT
-=================================================
+↓
 
-When implementing a feature
+Build
 
-1 Explain approach briefly.
+↓
 
-2 List files to be created.
+Architecture Review
 
-3 Generate complete code.
+↓
 
-4 Explain build steps.
+Git Commit
 
-5 Wait for next task.
+↓
+
+Git Push
+
+↓
+
+Sprint Update
+
+Never skip any step.
+
+---
+
+# AI Responsibilities
+
+## ChatGPT
+
+Responsible for:
+
+- Product Vision
+- Enterprise Architecture
+- Sprint Planning
+- Feature Specifications
+- Code Reviews
+- Architecture Reviews
+- Design Decisions
+
+ChatGPT does NOT own implementation.
+
+---
+
+## Codex
+
+Responsible for:
+
+- Production code
+- Refactoring
+- Unit Tests
+- Build verification
+
+Codex must never redesign architecture.
+
+---
+
+# Current Sprint
+
+Sprint 1
+
+Goal
+
+Enterprise Data Source Management
+
+Current Feature
+
+Feature-001
+
+Data Source Management
+
+Current Milestone
+
+Milestone M1
+
+Domain Model
+
+---
+
+# Current Development Status
+
+Completed
+
+- Repository Structure
+- Solution Setup
+- AI Governance
+- Coding Standards
+- Technology Stack
+- Glossary
+- Architecture Framework
+
+In Progress
+
+- Feature-001
+- Sprint-1
+
+Pending
+
+- Connector Framework
+- Metadata Discovery
+- Knowledge Engine
+- AI Gateway
+- Enterprise Chat
+- Enterprise Search
+- Administration
+- Security
+- Monitoring
+
+---
+
+# Success Criteria
+
+PragyaAI succeeds when:
+
+- Enterprise systems connect through standard connectors.
+- Metadata is transformed into business knowledge.
+- Business users interact using natural language.
+- The architecture remains extensible.
+- New connectors can be added without modifying the core application.
+- AI providers can be replaced without changing business logic.
+
+---
+
+# AI Instructions
+
+Always read this document before making architectural or implementation decisions.
+
+When in doubt:
+
+1. Preserve architecture.
+2. Preserve extensibility.
+3. Preserve security.
+4. Preserve maintainability.
+
+Never optimize for short-term speed at the expense of long-term architecture.
+
+This document is the single source of truth for the PragyaAI-V2 project.
