@@ -11,3 +11,4 @@ public sealed record Error(
         string.Empty,
         string.Empty);
 }
+
