@@ -7,6 +7,8 @@ namespace PragyaAI.Domain.Tenants;
 /// </summary>
 public sealed class Tenant : AggregateRoot<Guid>
 {
+
+
     /// <summary>
     /// Initializes a new instance of the <see cref="Tenant"/> class.
     /// </summary>
@@ -157,21 +159,45 @@ public sealed class Tenant : AggregateRoot<Guid>
     {
         if (string.IsNullOrWhiteSpace(code))
         {
-            throw new ArgumentException("Tenant code is required.", nameof(code));
+            throw new ArgumentException(
+                "Tenant code is required.",
+                nameof(code));
         }
 
-        return code.Trim().ToUpperInvariant();
+        code = code.Trim().ToUpperInvariant();
+
+        if (code.Length > TenantConstants.CodeMaxLength)
+        {
+            throw new ArgumentException(
+                $"Tenant code cannot exceed {TenantConstants.CodeMaxLength} characters.",
+                nameof(code));
+        }
+
+        return code;
     }
+
 
     private static string ValidateName(string name)
     {
         if (string.IsNullOrWhiteSpace(name))
         {
-            throw new ArgumentException("Tenant name is required.", nameof(name));
+            throw new ArgumentException(
+                "Tenant name is required.",
+                nameof(name));
         }
 
-        return name.Trim();
+        name = name.Trim();
+
+        if (name.Length > TenantConstants.NameMaxLength)
+        {
+            throw new ArgumentException(
+                $"Tenant name cannot exceed {TenantConstants.NameMaxLength} characters.",
+                nameof(name));
+        }
+
+        return name;
     }
+
 
     private static string? Normalize(string? value)
     {
