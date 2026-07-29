@@ -4,10 +4,11 @@ using Microsoft.Extensions.DependencyInjection;
 using PragyaAI.Application.Contracts.Persistence;
 using PragyaAI.Persistence.Contexts;
 using PragyaAI.Persistence.Repositories;
+using PragyaAI.Persistence.Services;
 
 namespace PragyaAI.Persistence.DependencyInjection;
 
-public static class PersistenceServiceCollectionExtensions
+public static class ServiceCollectionExtensions
 {
     public static IServiceCollection AddPersistence(
         this IServiceCollection services,
@@ -28,6 +29,8 @@ public static class PersistenceServiceCollectionExtensions
             options.UseSqlServer(connectionString));
 
         services.AddScoped<IDataSourceRepository, DataSourceRepository>();
+        services.AddScoped<ITenantRepository, TenantRepository>();
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
 
         return services;
     }

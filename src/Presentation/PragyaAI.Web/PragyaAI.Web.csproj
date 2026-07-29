@@ -3,6 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Core\PragyaAI.Application\PragyaAI.Application.csproj" />
     <ProjectReference Include="..\..\Core\PragyaAI.Persistence\PragyaAI.Persistence.csproj" />
+	  <ProjectReference Include="..\..\Core\PragyaAI.Infrastructure\PragyaAI.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>

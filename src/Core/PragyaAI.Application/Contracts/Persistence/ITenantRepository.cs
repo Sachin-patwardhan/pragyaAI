@@ -1,10 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using PragyaAI.Domain.Tenants;
 
-namespace PragyaAI.Application.Contracts.Persistence
+namespace PragyaAI.Application.Contracts.Persistence;
+
+public interface ITenantRepository
 {
-    internal class ITenantRepository
-    {
-    }
+    Task<bool> ExistsByCodeAsync(
+        string code,
+        CancellationToken cancellationToken = default);
+
+    Task<Tenant?> GetByIdAsync(
+        Guid id,
+        CancellationToken cancellationToken = default);
+
+    Task AddAsync(
+        Tenant tenant,
+        CancellationToken cancellationToken = default);
+
+
 }
