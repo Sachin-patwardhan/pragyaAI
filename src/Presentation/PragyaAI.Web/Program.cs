@@ -1,5 +1,8 @@
-using PragyaAI.Web.Components;
+using PragyaAI.Application.Extensions;
+using PragyaAI.Infrastructure.Extensions;
 using PragyaAI.Persistence.DependencyInjection;
+using PragyaAI.Web.Components;
+
 namespace PragyaAI.Web;
 
 public class Program
@@ -12,6 +15,10 @@ public class Program
         builder.Services.AddRazorComponents()
             .AddInteractiveServerComponents();
 
+        builder.Services.AddApplication();
+
+        builder.Services.AddInfrastructure(builder.Configuration);
+
         builder.Services.AddPersistence(builder.Configuration);
 
         var app = builder.Build();
@@ -20,16 +27,19 @@ public class Program
         if (!app.Environment.IsDevelopment())
         {
             app.UseExceptionHandler("/Error");
-            // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
             app.UseHsts();
         }
 
-        app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
+        app.UseStatusCodePagesWithReExecute(
+            "/not-found",
+            createScopeForStatusCodePages: true);
+
         app.UseHttpsRedirection();
 
         app.UseAntiforgery();
 
         app.MapStaticAssets();
+
         app.MapRazorComponents<App>()
             .AddInteractiveServerRenderMode();
 
