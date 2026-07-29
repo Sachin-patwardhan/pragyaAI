@@ -5,21 +5,28 @@ using PragyaAI.Persistence.Contexts;
 
 namespace PragyaAI.Persistence.Repositories;
 
+/// <summary>
+/// Repository implementation for the <see cref="Tenant"/> aggregate.
+/// </summary>
 public sealed class TenantRepository : ITenantRepository
 {
     private readonly PragyaDbContext _context;
 
     public TenantRepository(PragyaDbContext context)
     {
-        _context = context;
+        _context = context ?? throw new ArgumentNullException(nameof(context));
     }
 
     public async Task<bool> ExistsByCodeAsync(
         string code,
         CancellationToken cancellationToken = default)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(code);
+
         return await _context.Tenants
-            .AnyAsync(t => t.Code == code, cancellationToken);
+            .AnyAsync(
+                t => t.Code == code,
+                cancellationToken);
     }
 
     public async Task<Tenant?> GetByIdAsync(
@@ -36,15 +43,12 @@ public sealed class TenantRepository : ITenantRepository
         Tenant tenant,
         CancellationToken cancellationToken = default)
     {
+        ArgumentNullException.ThrowIfNull(tenant);
+
         await _context.Tenants.AddAsync(
             tenant,
             cancellationToken);
     }
 
-    public async Task SaveChangesAsync(
-        CancellationToken cancellationToken = default)
-    {
-        await _context.SaveChangesAsync(
-            cancellationToken);
-    }
+    
 }

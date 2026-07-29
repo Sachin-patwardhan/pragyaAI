@@ -16,6 +16,5 @@ public interface ITenantRepository
         Tenant tenant,
         CancellationToken cancellationToken = default);
 
-    Task SaveChangesAsync(
-        CancellationToken cancellationToken = default);
+
 }
