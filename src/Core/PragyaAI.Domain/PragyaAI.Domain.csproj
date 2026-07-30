@@ -9,7 +9,7 @@
     <Folder Include="AI\" />
     <Folder Include="Platform\" />
     <Folder Include="Identity\" />
-    <Folder Include="Tenants\Events\" />
+    <Folder Include="Tenants\Specifications\" />
   </ItemGroup>
 
   <PropertyGroup>
