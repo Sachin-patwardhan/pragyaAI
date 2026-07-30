@@ -1,0 +1,19 @@
+<Project>
+
+  <PropertyGroup>
+
+    <Nullable>enable</Nullable>
+
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <LangVersion>preview</LangVersion>
+
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <Deterministic>true</Deterministic>
+
+  </PropertyGroup>
+
+</Project>

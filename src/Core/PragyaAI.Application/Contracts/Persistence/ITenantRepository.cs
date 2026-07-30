@@ -1,4 +1,5 @@
-﻿using PragyaAI.Domain.Tenants;
+﻿using PragyaAI.Application.Common.Pagination;
+using PragyaAI.Domain.Tenants;
 
 namespace PragyaAI.Application.Contracts.Persistence;
 
@@ -16,5 +17,7 @@ public interface ITenantRepository
         Tenant tenant,
         CancellationToken cancellationToken = default);
 
-
+    Task<PagedResult<Tenant>> GetPagedAsync(
+    PagedRequest request,
+    CancellationToken cancellationToken = default);
 }

@@ -9,20 +9,16 @@ namespace PragyaAI.Application.Extensions;
 public static class ServiceCollectionExtensions
 {
     public static IServiceCollection AddApplication(
-        this IServiceCollection services)
+    this IServiceCollection services)
     {
-        var assembly = Assembly.GetExecutingAssembly();
-
         services.AddMediatR(cfg =>
         {
-            cfg.RegisterServicesFromAssembly(assembly);
+            cfg.RegisterServicesFromAssembly(typeof(ServiceCollectionExtensions).Assembly);
         });
 
-        services.AddValidatorsFromAssembly(assembly);
+        services.AddValidatorsFromAssembly(typeof(ServiceCollectionExtensions).Assembly);
 
-        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
-        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(LoggingBehavior<,>));
-        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(PerformanceBehavior<,>));
+        services.AddAutoMapper(typeof(ServiceCollectionExtensions).Assembly);
 
         return services;
     }

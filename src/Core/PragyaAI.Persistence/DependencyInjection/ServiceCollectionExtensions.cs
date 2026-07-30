@@ -8,8 +8,14 @@ using PragyaAI.Persistence.Services;
 
 namespace PragyaAI.Persistence.DependencyInjection;
 
+/// <summary>
+/// Registers all persistence layer services.
+/// </summary>
 public static class ServiceCollectionExtensions
 {
+    /// <summary>
+    /// Registers the Persistence layer.
+    /// </summary>
     public static IServiceCollection AddPersistence(
         this IServiceCollection services,
         IConfiguration configuration)
@@ -26,10 +32,26 @@ public static class ServiceCollectionExtensions
         }
 
         services.AddDbContext<PragyaDbContext>(options =>
-            options.UseSqlServer(connectionString));
+        {
+            options.UseSqlServer(
+                connectionString,
+                sqlOptions =>
+                {
+                    sqlOptions.MigrationsAssembly(
+                        typeof(PragyaDbContext).Assembly.FullName);
 
+                    sqlOptions.EnableRetryOnFailure(
+                        maxRetryCount: 5,
+                        maxRetryDelay: TimeSpan.FromSeconds(30),
+                        errorNumbersToAdd: null);
+                });
+        });
+
+        // Repositories
         services.AddScoped<IDataSourceRepository, DataSourceRepository>();
         services.AddScoped<ITenantRepository, TenantRepository>();
+
+        // Unit of Work
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 
         return services;
