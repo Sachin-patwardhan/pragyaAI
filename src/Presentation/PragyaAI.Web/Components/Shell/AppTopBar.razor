@@ -1,0 +1,36 @@
+﻿<MudAppBar Elevation="1"
+           Fixed="true"
+           Class="pragya-appbar">
+
+    <MudIconButton Icon="@Icons.Material.Filled.Menu"
+                   Color="Color.Inherit"
+                   Edge="Edge.Start"
+                   OnClick="@(() => OnMenuClick.InvokeAsync())" />
+
+    <MudImage Src="/images/logo.png"
+              Alt="PragyaAI"
+              Class="pragya-logo" />
+
+    <MudSpacer />
+
+    <MudTextField T="string"
+                  Placeholder="Search Enterprise Knowledge..."
+                  Variant="Variant.Outlined"
+                  Margin="Margin.Dense"
+                  Adornment="Adornment.Start"
+                  AdornmentIcon="@Icons.Material.Filled.Search"
+                  Style="width:320px;" />
+
+    <MudIconButton Icon="@Icons.Material.Filled.NotificationsNone" />
+
+    <MudIconButton Icon="@Icons.Material.Filled.DarkMode" />
+
+    <MudIconButton Icon="@Icons.Material.Filled.AccountCircle" />
+
+</MudAppBar>
+
+@code
+{
+    [Parameter]
+    public EventCallback OnMenuClick { get; set; }
+}

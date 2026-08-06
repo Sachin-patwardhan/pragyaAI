@@ -7,15 +7,24 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Components\DataSources\" />
-    <Folder Include="Components\Pages\Dashboard\" />
-    <Folder Include="Components\Common\" />
-    <Folder Include="Components\Pages\EnterpriseSystems\" />
-    <Folder Include="Components\Pages\DataSources\" />
-    <Folder Include="Components\Pages\Settings\" />
-    <Folder Include="Components\Pages\Users\" />
-    <Folder Include="Components\Platform\Tenants\" />
+    <Folder Include="Components\Features\Dashboard\" />
+    <Folder Include="Components\Features\DataSources\" />
+    <Folder Include="Components\Features\EnterpriseSystems\" />
+    <Folder Include="Components\Features\Tenants\Mapping\" />
+    <Folder Include="Components\Features\Users\" />
+    <Folder Include="Components\Features\Tenants\Models\" />
+    <Folder Include="Components\Features\Tenants\ViewModels\" />
+    <Folder Include="Components\Features\Tenants\Services\" />
     <Folder Include="Components\Shared\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="MudBlazor" />
   </ItemGroup>
 
   <PropertyGroup>

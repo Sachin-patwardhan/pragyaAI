@@ -1,7 +1,9 @@
+using MudBlazor.Services;
 using PragyaAI.Application.Extensions;
 using PragyaAI.Infrastructure.Extensions;
 using PragyaAI.Persistence.DependencyInjection;
 using PragyaAI.Web.Components;
+using PragyaAI.Web.State;
 
 namespace PragyaAI.Web;
 
@@ -20,6 +22,8 @@ public class Program
         builder.Services.AddInfrastructure(builder.Configuration);
 
         builder.Services.AddPersistence(builder.Configuration);
+        builder.Services.AddMudServices();
+        builder.Services.AddScoped<LayoutState>();
 
         var app = builder.Build();
 

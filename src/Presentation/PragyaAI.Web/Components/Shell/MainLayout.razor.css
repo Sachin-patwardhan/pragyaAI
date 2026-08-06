@@ -1,0 +1,872 @@
+/*:deep(.mud-layout) {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+:deep(.mud-main-content) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}*/
+
+Edit
+Edit
+Edit
+Edit
+Edit
+Edit
+Edit
+Edit
+Edit
+Edit
+Edit
+Edit
+Fri, Jul 17 at 6:21 PM
+Pasted text.txt
+Document
+please check. some folder and projects are duplicated.
+identify which to br removed?
+Edit
+Persistence.zip
+Zip Archive
+review:
+
+Interface design
+Dependency direction
+SOLID compliance
+Repository contract design
+Connector abstraction
+Future extensibility (Oracle, SAP, REST, etc.)
+Features.zip
+Zip Archive
+review the changes
+src.zip
+Zip Archive
+review the source code.
+DataSourceDto.cs
+File
+getting following errors whien build in VS
+
+The type or namespace name 'DataSourceType' could not be found (are you missing a using directive or an assembly reference?)
+
+The type or namespace name 'AuthenticationType' could not be found (are you missing a using directive or an assembly reference?)
+RegisterDataSourceCommandHandler.cs
+File
+DataSourceDto(1).cs
+File
+IDataSourceRepository.cs
+File
+DataSource.cs
+File
+DataSourceRepository.cs
+File
+start writing production-quality code immediately—one complete file at a time, with no placeholders and no guessed implementations
+GetAllDataSourcesQuery.cs
+File
+Generate complete production-ready code for this file.
+GetAllDataSourcesHandler.cs
+File
+Generate complete production-ready code for this file
+PragyaAI.Application folder structure
+existing structure of PragyaAI.Web
+existing structure
+UpdateDataSourceCommand.cs
+File
+IDataSourceConnector.cs
+File
+IDataSourceConnectorFactory.cs
+File
+Sun, Jul 26 at 2:11 PM
+IDataSourceRepository(1).cs
+File
+DataSource(1).cs
+File
+RegisterDataSourceCommandHandler(1).cs
+File
+RegisterDataSourceConnectionSettings.cs
+File
+src(1).zip
+Zip Archive
+review entire code and show how to get the recommendations as well
+provide code to be written in each file specific to sqlserver
+src(2).zip
+Zip Archive
+review entire source code before continuing further.
+SqlQueryLoader.cs
+File
+SqlServerMetadataReader.cs
+File
+SqlDatabaseDiscovery.cs doesn't exist yet
+
+we have
+namespace PragyaAI.Infrastructure.Connectors.SqlServer.Models;
+
+/// <summary >
+/// Represents the complete metadata of a SQL Server database.
+/// </summary >
+public sealed class SqlDatabaseMetadata {
+    public List<SqlSchema > Schemas {
+        get;
+    }
+
+    = [];
+
+    public IList<SqlTable > Tables {
+        get;
+    }
+
+    = new List<SqlTable>();
+
+    public IList<SqlColumn > Columns {
+        get;
+    }
+
+    = new List<SqlColumn>();
+
+    public IList<SqlForeignKey > ForeignKeys {
+        get;
+    }
+
+    = new List<SqlForeignKey>();
+}
+
+SqlServerConnectionFactory.cs
+File
+SqlQueryLoader(1).cs
+File
+SqlServerMetadataReader(1).cs
+File
+SqlDatabaseDiscovery.cs doesn't exist yet
+
+we have
+namespace PragyaAI.Infrastructure.Connectors.SqlServer.Models;
+
+/// <summary >
+/// Represents the complete metadata of a SQL Server database.
+/// </summary >
+public sealed class SqlDatabaseMetadata {
+    public List<SqlSchema > Schemas {
+        get;
+    }
+
+    = [];
+
+    public IList<SqlTable > Tables {
+        get;
+    }
+
+    = new List<SqlTable>();
+
+    public IList<SqlColumn > Columns {
+        get;
+    }
+
+    = new List<SqlColumn>();
+
+    public IList<SqlForeignKey > ForeignKeys {
+        get;
+    }
+
+    = new List<SqlForeignKey>();
+}
+
+SqlTable.cs
+File
+Tables.sql
+File
+Columns.sql
+File
+SqlColumn(1).cs
+File
+Mon, Jul 27 at 9:10 PM
+SqlForeignKey.cs
+File
+SqlSchema.cs
+File
+ForeignKeys.sql
+File
+Procedures.sql
+File
+do not have sql file Views.sql
+SqlServerMetadataReader(2).cs
+File
+Columns(1).sql
+File
+ForeignKeys(1).sql
+File
+Procedures(1).sql
+File
+Schemas.sql
+File
+Tables(1).sql
+File
+SqlColumn(2).cs
+File
+SqlForeignKey(1).cs
+File
+SqlSchema(1).cs
+File
+SqlTable(1).cs
+File
+SqlServerMetadataReader(3).cs
+File
+existing source code
+SqlColumn(3).cs
+File
+SqlDatabaseMetadata.cs
+File
+Procedures(2).sql
+File
+src(3).zip
+Zip Archive
+review entire project structure
+existing structure
+
+src(4).zip
+Zip Archive
+this is the existing code and structure
+AuthenticationType.cs
+File
+DataSource(2).cs
+File
+DataSourceType.cs
+File
+PragyaDbContext.cs
+File
+Program.cs
+File
+sharedkernel.zip
+Zip Archive
+Tenant.cs
+File
+Severity Code Description File Line Suppression State
+Error (active) CS0305 Using the generic type 'AggregateRoot<TKey>' requires 1 type arguments D:\development-works\PragyaAI-V2\pragyaAI\src\Core\PragyaAI.Domain\Tenants\Tenant.cs 7
+we have ConnectorServiceCollectionExtensions.cs in namespace PragyaAI.Infrastructure.Extensions.
+src(6).zip
+Zip Archive
+get the entire source code till now into memory for further references
+CreateTenantCommandHandler.cs
+File
+Tenant(1).cs
+File
+ITenantRepository.cs
+File
+CreateTenantCommand.cs
+File
+PragyaAI.Web.zip
+Zip Archive
+existng structure. review and correct
+PragyaAI.Web(1).zip
+Zip Archive
+we already have
+public sealed record PagedResult<T > {
+    public IReadOnlyCollection<T > Items {
+        get;
+        init;
+    }
+
+    = [];
+
+    public int TotalCount {
+        get;
+        init;
+    }
+
+    public int PageNumber {
+        get;
+        init;
+    }
+
+    public int PageSize {
+        get;
+        init;
+    }
+
+    public int TotalPages => (int)Math.Ceiling((double)TotalCount / PageSize);
+}
+
+
+fine a better way
+
+
+create these files but some have no code
+existing file structure
+
+src(7).zip
+Zip Archive
+get the entire source code in your memory
+Tenant(2).cs
+File
+GetTenantsQuery.cs
+File
+TenantListDto.cs
+File
+ITenantRepository(1).cs
+File
+IUnitOfWork.cs
+File
+PagedQuery.cs
+File
+PagedRequest.cs
+File
+PagedResult.cs
+File
+PaginationDefaults.cs
+File
+Index.razor
+File
+TenantGrid.razor
+File
+attached files
+TenantRepository.cs
+File
+PragyaDbContext(1).cs
+File
+TenantConfiguration.cs
+File
+PragyaAI.Web(2).zip
+Zip Archive
+CONTRIBUTING.zip
+Zip Archive
+TenantRepository(1).cs
+File
+src(8).zip
+Zip Archive
+read and memorize entire source code
+start with actual coding keeping all best practices in the source code
+need to make quick progress
+TenantsController(1).cs
+File
+ITenantRepository(3).cs
+File
+IUnitOfWork(2).cs
+File
+TenantRepository(3).cs
+File
+UpdateTenantCommand(1).cs
+File
+UpdateTenantCommandHandler(1).cs
+File
+UpdateTenantCommandValidator(1).cs
+File
+review them, implement only the missing pieces
+using PragyaAI.SharedKernel.Common;
+
+namespace PragyaAI.Domain.Tenants;
+
+public static class TenantErrors {
+    public static Error CodeAlreadyExists(string code) => new( "Tenant.CodeAlreadyExists", $"Tenant with code '{code}' already exists.");
+}
+
+
+i have both the things in code base
+Today 1:43 PM
+src(9).zip
+Zip Archive
+memorize the code and start development for managing Tenant
+DeactivateTenantCommand.cs
+File
+DeactivateTenantCommandHandler.cs
+File
+DeactivateTenantCommandValidator.cs
+File
+TenantsController(2).cs
+File
+PragyaAI.Web(3).zip
+Zip Archive
+Directory.Build.props
+File
+Directory.Packages.props
+File
+PragyaAI.Web.csproj
+File
+Program(1).cs
+File
+PragyaAI.Web(4).zip
+Zip Archive
+how to add this logo to the app header?
+Edit
+the page looks like this.
+
+moreover no icons for notification and user on the top right
+AppTopBar.razor
+File
+MainLayout.razor
+File
+App.razor
+File
+Program(2).cs
+File
+PragyaTheme.cs
+File
+BrandColors.cs
+File
+PragyaTheme(1).cs
+File
+help me to correct these files
+still not appear good and aesthetically proportion
+PragyaAI.Web(5).zip
+Zip Archive
+add all MudDrawer items and give the app a profession look and feel following predefined theme
+AppNavigation.razor
+File
+AppTopBar(1).razor
+File
+MainLayout(1).razor
+File
+MainLayout.razor.css
+File
+LayoutState.cs
+File
+the drawer open close still not working on click
+PragyaAI.Web(6).zip
+Zip Archive
+Today 7:30 PM
+1. logo is not appearing the header bar
+2. the footer appears after scrolling.
+
+The screenshot is very helpful. We are 90% there. The remaining issues are layout and asset loading rather than architecture.
+
+1. Logo is not appearing
+
+Since it was visible earlier but is now missing, there are three likely causes.
+
+Check the image URL
+
+Open this directly in your browser:
+
+https://localhost:7175/images/logo.png
+
+If it returns 404, the image isn't being served.
+
+Verify the file location
+
+It should be:
+
+PragyaAI.Web
+└── wwwroot
+└── images
+└── logo.png
+Verify AppTopBar.razor
+
+Use:
+
+<MudImage Src="images/logo.png"
+Alt="PragyaAI"
+Class="pragya-logo" / >
+
+or
+
+<MudImage Src="/images/logo.png"
+Alt="PragyaAI"
+Class="pragya-logo" / >
+
+If it still doesn't appear, temporarily replace it with:
+
+<img src="/images/logo.png"
+class="pragya-logo"
+alt="PragyaAI" / >
+
+If the <img > works but MudImage doesn't, we'll know the issue is component-related rather than the asset path.
+
+2. Footer appears only after scrolling
+
+This is because the page isn't using a flex layout.
+
+Your current structure is effectively:
+
+MainContent
+Body
+Footer
+
+So the footer comes after the page content.
+
+Instead, the layout should be:
+
+Viewport
+│
+├── AppBar
+├── MainContent
+│ └── Body (fills remaining space)
+└── Footer (sticks to bottom)
+Update MainLayout.razor
+
+Wrap the content like this:
+
+<MudMainContent Class="pragya-main" >
+
+<div class="pragya-page" >
+
+<div class="pragya-body" >
+@Body
+</div >
+
+<AppFooter / >
+
+</div >
+
+</MudMainContent >
+Update MainLayout.razor.css
+:deep(.mud-main-content) {
+    height: calc(100vh - 64px);
+}
+
+.pragya-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.pragya-body {
+    flex: 1;
+    padding: 24px;
+}
+
+This keeps the footer pinned to the bottom when there isn't much content, while allowing it to move naturally below longer pages.
+
+3. Drawer width
+
+Your screenshot shows the drawer is only about 128px wide.
+
+It should be:
+
+Width="280px"
+
+If it still renders narrow, inspect it in the browser developer tools. A CSS rule may be overriding the width. We can address that if needed.
+
+4. AppBar
+
+The AppBar currently feels too short. Increase it to around 72px and make the logo larger:
+
+.pragya-appbar {
+    height: 72px;
+}
+
+.pragya-logo {
+    height: 56px;
+    width: auto;
+}
+
+My Recommendation Before Moving to the Tenant Module
+
+I don't want to spend more time debugging the shell piece by piece.
+
+Let's make the shell visually complete first:
+
+✅ Correct logo
+✅ Proper AppBar height
+✅ Working drawer
+✅ Sticky footer
+✅ Dashboard cards
+✅ Search bar
+✅ Professional spacing
+✅ Responsive behavior
+
+After that, we won't touch the shell again except to add new navigation items.
+
+One request
+
+Please upload these three files together:
+
+MainLayout.razor
+AppTopBar.razor
+pragya.css
+
+With those, I can give you a single corrected version that resolves the logo, drawer, and footer issues together, rather than fixing them one at a time.
+
+<div class="mud-layout" style="" > <header class="mud-appbar mud-appbar-fixed-top mud-elevation-1 pragya-appbar" > <div role="toolbar" class="mud-toolbar mud-toolbar-gutters mud-toolbar-appbar" > <button type="button" class="mud-button-root mud-icon-button mud-inherit-text hover:mud-inherit-hover mud-ripple mud-ripple-icon mud-icon-button-edge-start" __internal_stoppropagation_onclick="" > <span class="mud-icon-button-label" > <svg class="mud-icon-root mud-svg-icon mud-icon-size-medium" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="img" > <path d="M0 0h24v24H0z" fill="none" > </path > <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" > </path > </svg > </span > </button >
+
+<img src="/images/logo.png" alt="PragyaAI" class="mud-image object-fill object-center pragya-logo" >
+
+<div aria-hidden="true" class="flex-grow-1" > </div >
+
+<p class="mud-typography mud-typography-body2" >
+
+Development
+
+</p >
+
+<button type="button" class="mud-button-root mud-icon-button mud-ripple mud-ripple-icon" __internal_stoppropagation_onclick="" > <span class="mud-icon-button-label" > <svg class="mud-icon-root mud-svg-icon mud-icon-size-medium" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="img" > <path d="M0 0h24v24H0z" fill="none" > </path > <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z" > </path > </svg > </span > </button >
+
+<button type="button" class="mud-button-root mud-icon-button mud-ripple mud-ripple-icon" __internal_stoppropagation_onclick="" > <span class="mud-icon-button-label" > <svg class="mud-icon-root mud-svg-icon mud-icon-size-medium" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="img" > <rect fill="none" height="24" width="24" > </rect > <path d="M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36c-0.98,1.37-2.58,2.26-4.4,2.26 c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z" > </path > </svg > </span > </button >
+
+<button type="button" class="mud-button-root mud-icon-button mud-ripple mud-ripple-icon" __internal_stoppropagation_onclick="" > <span class="mud-icon-button-label" > <svg class="mud-icon-root mud-svg-icon mud-icon-size-medium" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="img" > <g > <rect fill="none" height="24" width="24" > </rect > </g > <g > <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm0 14c-2.03 0-4.43-.82-6.14-2.88C7.55 15.8 9.68 15 12 15s4.45.8 6.14 2.12C16.43 19.18 14.03 20 12 20z" > </path > </g > </svg > </span > </button > </div > </header >
+
+<aside class="mud-drawer mud-drawer-fixed mud-drawer-pos-left mud-drawer--open mud-drawer--initial mud-drawer-md mud-drawer-clipped-never mud-elevation-2 mud-drawer-temporary" style="--mud-drawer-width:280px;" > <div class="mud-drawer-content" > <nav class="mud-navmenu mud-navmenu-default mud-navmenu-margin-none" > <div class="mud-nav-item" > <a href="/" rel="" tabindex="0" class="mud-nav-link mud-ripple active" aria-current="page" > <svg class="mud-icon-root mud-icon-default mud-svg-icon mud-icon-size-medium mud-nav-link-icon mud-nav-link-icon-default" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="img" > <path d="M0 0h24v24H0z" fill="none" > </path > <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" > </path > </svg > <div class="mud-nav-link-text" >
+
+Dashboard
+
+</div > </a > </div >
+
+<hr class="mud-divider mud-divider-fullwidth" >
+
+<div class="mud-nav-item" > <a href="/tenants" rel="" tabindex="0" class="mud-nav-link mud-ripple" > <svg class="mud-icon-root mud-icon-default mud-svg-icon mud-icon-size-medium mud-nav-link-icon mud-nav-link-icon-default" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="img" > <path d="M0 0h24v24H0z" fill="none" > </path > <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z" > </path > </svg > <div class="mud-nav-link-text" >
+
+Tenants
+
+</div > </a > </div > </nav > </div > </aside >
+<div id="overlaytozolvdb" class="mud-overlay mud-drawer-overlay mud-overlay-drawer mud-drawer-pos-left mud-drawer-overlay--open mud-drawer-overlay-temporary mud-drawer-overlay-md mud-drawer-overlay--initial mud-skip-overlay-positioning mud-skip-overlay-section" style="" __internal_stoppropagation_onclick="" > <div class="mud-overlay-scrim mud-overlay-dark" > </div > </div >
+
+<div class="mud-main-content" > <div class="mud-container mud-container-maxwidth-false mud-container--gutters pragya-content" >
+
+<h1 tabindex="-1" > Hello, world!</h1 >
+
+Welcome to your new app.
+</div > </div >
+<div class="mud-paper mud-paper-square mud-elevation-0 pragya-footer" style="" > <div class="mud-container mud-container-maxwidth-false mud-container--gutters" > <div role="group" class="d-flex flex-row justify-space-between gap-3" > <span class="mud-typography mud-typography-caption" >
+© 2026 PragyaAI
+</span >
+
+<span class="mud-typography mud-typography-caption" >
+Enterprise Knowledge Intelligence Platform
+</span >
+
+<span class="mud-typography mud-typography-caption" >
+Version 0.1
+</span > </div > </div > </div > </div >
+
+This HTML dump is extremely useful. I can now see the actual problems instead of guessing.
+
+The good news is that MudBlazor is working correctly. The problems are purely in the layout and CSS.
+
+Problem 1 - Logo is actually there
+
+Your HTML contains:
+
+<img src="/images/logo.png"
+class="mud-image pragya-logo" >
+
+So the logo is loaded.
+
+The reason you don't see it properly is because your CSS is making it too small or clipping it.
+
+Fix
+.pragya-appbar {
+    height: 72px;
+    min-height: 72px;
+}
+
+.pragya-logo {
+    height: 56px;
+    width: auto;
+    margin-left: 12px;
+    margin-right: 16px;
+}
+
+Remove any max-height, overflow, or other rules affecting the logo.
+
+Problem 2 - Drawer
+
+Your HTML shows:
+
+mud-drawer--open
+
+which means
+
+The drawer IS OPEN.
+
+The problem is not the button.
+
+The problem is that you're using
+
+mud-drawer-temporary
+
+A temporary drawer displays an overlay and is intended for smaller screens.
+
+For a desktop enterprise portal like PragyaAI, you should use a persistent or mini drawer.
+
+I recommend:
+
+<MudDrawer
+@bind-Open="_drawerOpen"
+Variant="DrawerVariant.Mini"
+Breakpoint="Breakpoint.Md"
+ClipMode="DrawerClipMode.Always"
+Width="280px" / >
+
+This gives you the familiar desktop admin behavior.
+
+Problem 3 - Footer
+
+Your HTML shows:
+
+<div class="mud-layout" >
+
+...
+
+<div class="mud-main-content" >
+
+...
+
+</div >
+
+<div class="mud-paper pragya-footer" >
+
+The footer is outside the main content, which is fine.
+
+However, the layout doesn't stretch to the viewport height.
+
+Fix
+
+In MainLayout.razor.css:
+
+:deep(.mud-layout) {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+:deep(.mud-main-content) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+Then update the content wrapper:
+
+.pragya-content {
+    flex: 1;
+    padding: 24px;
+    background: var(--mud-palette-background);
+}
+
+This makes the footer stay at the bottom even when there isn't much content.
+
+Problem 4 - AppBar Layout
+
+Currently you have:
+
+☰ Logo Development 🔔 🌙 👤
+
+There's too much empty space.
+
+I recommend replacing the "Development" text with a search field:
+
+<MudTextField T="string"
+Placeholder="Search Enterprise Knowledge..."
+Variant="Variant.Outlined"
+Margin="Margin.Dense"
+Adornment="Adornment.Start"
+AdornmentIcon="@Icons.Material.Filled.Search"
+Style="width:320px;" / >
+
+Then keep the notification and user icons on the right.
+
+Problem 5 - Dashboard
+
+The HTML still contains:
+
+<h1 > Hello, world!</h1 >
+
+This should be replaced immediately with a branded dashboard page. A simple welcome card and a few summary cards will make the application feel much more like an enterprise product.
+
+My Recommendation
+
+At this point, I would stop tweaking individual CSS rules.
+
+The shell is structurally in place. The next step should be a visual polish pass where we:
+
+Increase the AppBar height.
+Fix logo sizing.
+Switch the drawer to a desktop-appropriate variant.
+Make the footer sticky with flex layout.
+Replace the default dashboard with a branded landing page.
+
+Once that's done, the shell will be stable, and we can move on to the Tenant module without needing to revisit the layout.
+
+The Ui looks good
+still having scrollbar. to view footer user need to scroll down
+
+This is a very good milestone. The shell now looks like an enterprise application. 👏
+
+The scrollbar is caused by the layout height calculation. Right now, the total height is:
+
+AppBar (72px)
+Main content (100vh)
+Footer (~40px)
+
+So the total becomes greater than 100vh, which forces the page to scroll.
+
+What we want
+
+The viewport should be:
+
+┌──────────────────────────────────────┐
+│ AppBar (72px) │
+├──────────────────────────────────────┤
+│ │
+│ │
+│ Main Content │
+│ │
+│ │
+├──────────────────────────────────────┤
+│ Footer (40px) │
+└──────────────────────────────────────┘
+
+The footer should always be visible without scrolling.
+
+Step 1 - Fix MainLayout.razor
+
+Wrap the content and footer like this:
+
+<MudMainContent Class="pragya-main" >
+
+<div class="pragya-page" >
+
+<main class="pragya-body" >
+@Body
+</main >
+
+<AppFooter / >
+
+</div >
+
+</MudMainContent >
+Step 2 - Replace the CSS
+
+In MainLayout.razor.css:
+
+:deep(.mud-layout) {
+    height: 100vh;
+}
+
+:deep(.mud-main-content) {
+    height: calc(100vh - 72px);
+    overflow: hidden;
+}
+
+.pragya-page {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.pragya-body {
+    flex: 1;
+    overflow: auto;
+    padding: 24px;
+}
+
+.pragya-content {
+    flex: 1;
+    padding: 24px;
+    background: var(--mud-palette-background);
+}
+
+#blazor-error-ui {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: .75rem;
+    background: #fff3cd;
+    border-top: 1px solid #ffeeba;
+    z-index: 9999;
+}
+
+    #blazor-error-ui .dismiss {
+        cursor: pointer;
+        float: right;
+    }

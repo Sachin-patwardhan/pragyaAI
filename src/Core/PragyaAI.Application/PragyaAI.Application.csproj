@@ -6,15 +6,18 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Features\Tenants\Commands\ActivateTenant\" />
-    <Folder Include="Features\Tenants\Commands\DeactivateTenant\" />
+    <Folder Include="Features\EnterpriseSystems\" />
+    <Folder Include="Features\AIModels\" />
+    <Folder Include="Features\PromptTemplates\" />
+    <Folder Include="Features\Users\" />
   </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="FluentValidation" Version="12.1.1" />
-    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
-    <PackageReference Include="MediatR" Version="14.2.0" />
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="AutoMapper" />
+		<PackageReference Include="FluentValidation" />
+		<PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+		<PackageReference Include="MediatR" />
+	</ItemGroup>
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>

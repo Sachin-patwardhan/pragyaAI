@@ -1,10 +1,48 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using AutoMapper;
+using MediatR;
+using PragyaAI.Application.Common.Pagination;
+using PragyaAI.Application.Contracts.Persistence;
+using PragyaAI.Application.Features.Tenants.DTOs;
 
-namespace PragyaAI.Application.Features.Tenants.Queries.GetTenants
+namespace PragyaAI.Application.Features.Tenants.Queries.GetTenants;
+
+internal sealed class GetTenantsQueryHandler
+    : IRequestHandler<GetTenantsQuery, PagedResult<TenantListDto>>
 {
-    internal class GetTenantsQueryHandler
+    private readonly ITenantRepository _tenantRepository;
+    private readonly IMapper _mapper;
+
+    public GetTenantsQueryHandler(
+        ITenantRepository tenantRepository,
+        IMapper mapper)
     {
+        _tenantRepository = tenantRepository;
+        _mapper = mapper;
+    }
+
+    public async Task<PagedResult<TenantListDto>> Handle(
+        GetTenantsQuery request,
+        CancellationToken cancellationToken)
+    {
+        var pagedRequest = new PagedRequest
+        {
+            PageNumber = request.PageNumber,
+            PageSize = request.PageSize,
+            SearchTerm = request.SearchTerm,
+            SortColumn = request.SortColumn,
+            Descending = request.Descending
+        };
+
+        var result = await _tenantRepository.GetPagedAsync(
+            pagedRequest,
+            cancellationToken);
+
+        return new PagedResult<TenantListDto>
+        {
+            Items = _mapper.Map<IReadOnlyList<TenantListDto>>(result.Items),
+            TotalCount = result.TotalCount,
+            PageNumber = result.PageNumber,
+            PageSize = result.PageSize
+        };
     }
 }
