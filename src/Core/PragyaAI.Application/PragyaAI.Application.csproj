@@ -10,8 +10,6 @@
     <Folder Include="Features\AIModels\" />
     <Folder Include="Features\PromptTemplates\" />
     <Folder Include="Features\Users\" />
-    <Folder Include="Features\Tenants\Commands\ActivateTenant\" />
-    <Folder Include="Features\Tenants\Commands\DeactivateTenant\" />
   </ItemGroup>
 
 	<ItemGroup>

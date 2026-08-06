@@ -6,7 +6,7 @@ using PragyaAI.Application.Features.Tenants.DTOs;
 
 namespace PragyaAI.Application.Features.Tenants.Queries.GetTenants;
 
-public sealed class GetTenantsQueryHandler
+internal sealed class GetTenantsQueryHandler
     : IRequestHandler<GetTenantsQuery, PagedResult<TenantListDto>>
 {
     private readonly ITenantRepository _tenantRepository;
@@ -16,11 +16,8 @@ public sealed class GetTenantsQueryHandler
         ITenantRepository tenantRepository,
         IMapper mapper)
     {
-        _tenantRepository = tenantRepository
-            ?? throw new ArgumentNullException(nameof(tenantRepository));
-
-        _mapper = mapper
-            ?? throw new ArgumentNullException(nameof(mapper));
+        _tenantRepository = tenantRepository;
+        _mapper = mapper;
     }
 
     public async Task<PagedResult<TenantListDto>> Handle(

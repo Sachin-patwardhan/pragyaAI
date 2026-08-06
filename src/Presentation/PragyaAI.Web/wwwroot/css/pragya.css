@@ -1,0 +1,43 @@
+﻿.pragya-appbar {
+    height: 72px;
+    min-height: 72px;
+}
+
+.pragya-logo {
+    height: 56px;
+    width: auto;
+    margin-left: 12px;
+    margin-right: 16px;
+}
+
+.pragya-content {
+    padding: 32px;
+    background: #F7F9FC;
+    min-height: calc(100vh - 110px);
+}
+.mud-main-content {
+    display: flex;
+    flex-direction: column;
+}
+.mud-drawer {
+    border-right: none;
+}
+
+.mud-nav-link {
+    border-radius: 8px;
+    margin: 4px 8px;
+}
+
+    .mud-nav-link.active {
+        background-color: rgba(255,255,255,.15);
+    }
+
+.mud-nav-group .mud-nav-link {
+    margin-left: 12px;
+}
+
+.pragya-footer {
+    padding: 12px 24px;
+    border-top: 1px solid #E5E7EB;
+    background: white;
+}

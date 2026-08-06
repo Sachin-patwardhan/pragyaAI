@@ -88,5 +88,16 @@ public sealed class TenantRepository : ITenantRepository
         };
     }
 
+    public Task UpdateAsync(
+    Tenant tenant,
+    CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(tenant);
+
+        _context.Tenants.Update(tenant);
+
+        return Task.CompletedTask;
+    }
+
 
 }

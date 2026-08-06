@@ -1,11 +1,11 @@
 ﻿using FluentValidation;
-
+using PragyaAI.Application.Common.Pagination;
 namespace PragyaAI.Application.Features.Tenants.Queries.GetTenants;
 
-public sealed class GetTenantsQueryValidator
+public sealed class GetTenantQueryValidator
     : AbstractValidator<GetTenantsQuery>
 {
-    public GetTenantsQueryValidator()
+    public GetTenantQueryValidator()
     {
         RuleFor(x => x.PageNumber)
             .GreaterThan(0);

@@ -15,16 +15,16 @@
     <Folder Include="Components\Features\Tenants\Models\" />
     <Folder Include="Components\Features\Tenants\ViewModels\" />
     <Folder Include="Components\Features\Tenants\Services\" />
-    <Folder Include="Components\Common\" />
     <Folder Include="Components\Shared\" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="AutoMapper"/>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" >
+    <PackageReference Include="AutoMapper" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
+    <PackageReference Include="MudBlazor" />
   </ItemGroup>
 
   <PropertyGroup>

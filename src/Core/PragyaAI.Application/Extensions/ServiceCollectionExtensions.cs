@@ -3,6 +3,7 @@ using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using PragyaAI.Application.Behaviors;
 using System.Reflection;
+using MediatR;
 
 namespace PragyaAI.Application.Extensions;
 
@@ -17,6 +18,10 @@ public static class ServiceCollectionExtensions
         });
 
         services.AddValidatorsFromAssembly(typeof(ServiceCollectionExtensions).Assembly);
+
+        services.AddTransient(
+            typeof(IPipelineBehavior<,>),
+            typeof(ValidationBehavior<,>));
 
         services.AddAutoMapper(typeof(ServiceCollectionExtensions).Assembly);
 

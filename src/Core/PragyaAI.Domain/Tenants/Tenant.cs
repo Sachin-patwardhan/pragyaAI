@@ -85,7 +85,15 @@ public sealed class Tenant : AggregateRoot<Guid>
     /// </summary>
     public void Rename(string name)
     {
-        Name = ValidateName(name);
+        name = ValidateName(name);
+
+        if (Name == name)
+        {
+            return;
+        }
+
+        Name = name;
+
         Touch();
     }
 
@@ -98,6 +106,14 @@ public sealed class Tenant : AggregateRoot<Guid>
         string? email,
         string? phone)
     {
+        if (LegalName == legalName &&
+        ContactPerson == contactPerson &&
+        Email == email &&
+        Phone == phone)
+        {
+            return;
+        }
+
         LegalName = Normalize(legalName);
         ContactPerson = Normalize(contactPerson);
         Email = Normalize(email);
@@ -125,7 +141,13 @@ public sealed class Tenant : AggregateRoot<Guid>
     /// </summary>
     public void Activate()
     {
+        if (Status == TenantStatus.Active)
+        {
+            return;
+        }
+
         Status = TenantStatus.Active;
+
         Touch();
     }
 
@@ -143,7 +165,13 @@ public sealed class Tenant : AggregateRoot<Guid>
     /// </summary>
     public void Deactivate()
     {
+        if (Status == TenantStatus.Inactive)
+        {
+            return;
+        }
+
         Status = TenantStatus.Inactive;
+
         Touch();
     }
 

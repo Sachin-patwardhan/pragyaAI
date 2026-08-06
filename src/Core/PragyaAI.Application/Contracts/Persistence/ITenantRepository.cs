@@ -20,4 +20,8 @@ public interface ITenantRepository
     Task<PagedResult<Tenant>> GetPagedAsync(
     PagedRequest request,
     CancellationToken cancellationToken = default);
+
+    Task UpdateAsync(
+    Tenant tenant,
+    CancellationToken cancellationToken = default);
 }
