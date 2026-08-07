@@ -8,12 +8,15 @@
   <ItemGroup>
     <Folder Include="Features\EnterpriseSystems\" />
     <Folder Include="Features\AIModels\" />
+    <Folder Include="Features\Authentication\" />
+    <Folder Include="Features\Roles\" />
     <Folder Include="Features\PromptTemplates\" />
     <Folder Include="Features\Users\" />
   </ItemGroup>
 
 	<ItemGroup>
 		<PackageReference Include="AutoMapper" />
+		<PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" />
 		<PackageReference Include="FluentValidation" />
 		<PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
 		<PackageReference Include="MediatR" />

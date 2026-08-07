@@ -4,19 +4,22 @@
     <ProjectReference Include="..\PragyaAI.SharedKernel\PragyaAI.SharedKernel.csproj" />
     <ProjectReference Include="..\PragyaAI.Domain\PragyaAI.Domain.csproj" />
     <ProjectReference Include="..\PragyaAI.Application\PragyaAI.Application.csproj" />
+	  
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="AutoMapper"/>
-    <PackageReference Include="Microsoft.EntityFrameworkCore"  />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer"  />
+    <PackageReference Include="AutoMapper" />
+	  <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
 	  <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
 		  <PrivateAssets>all</PrivateAssets>
 	  </PackageReference>
     <PackageReference Include="Microsoft.Extensions.Configuration" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions"  />
-    
-  </ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
+	  <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
+
+	  
+</ItemGroup>
 
   <ItemGroup>
     <Folder Include="Migrations\" />

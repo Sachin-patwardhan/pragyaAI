@@ -3,7 +3,7 @@ using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using PragyaAI.Application.Behaviors;
 using System.Reflection;
-using MediatR;
+
 
 namespace PragyaAI.Application.Extensions;
 

@@ -7,8 +7,9 @@
   <ItemGroup>
     <Folder Include="EnterpriseSystems\" />
     <Folder Include="AI\" />
+    <Folder Include="Identity\Events\" />
+    <Folder Include="Identity\Specifications\" />
     <Folder Include="Platform\" />
-    <Folder Include="Identity\" />
     <Folder Include="Tenants\Specifications\" />
   </ItemGroup>
 

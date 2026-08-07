@@ -10,6 +10,7 @@
     <Folder Include="Components\Features\Dashboard\" />
     <Folder Include="Components\Features\DataSources\" />
     <Folder Include="Components\Features\EnterpriseSystems\" />
+    <Folder Include="Components\Features\Authentication\" />
     <Folder Include="Components\Features\Tenants\Mapping\" />
     <Folder Include="Components\Features\Users\" />
     <Folder Include="Components\Features\Tenants\Models\" />
